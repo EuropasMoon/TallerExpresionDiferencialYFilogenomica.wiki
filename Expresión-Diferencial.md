@@ -1,1 +1,52 @@
-Welcome to the TallerExpresionDiferencialYFilogenomica wiki!
+```
+library(edgeR)
+library(Glimma)
+library(DESeq2)
+library(ggrepel)
+library(gplots)
+library(RColorBrewer)
+library(dplyr)
+library(viridis)
+```
+```
+x <- read.table("Trinity_trans.isoform.counts.matrix.tsv", header=T)
+x<-as.matrix(x)
+
+group<-factor(c("ds","ds","hs","hs","log","log","plat","plat"))
+
+y<- DGEList(counts=x,group=group)
+
+levels(y$samples$group)
+design <- model.matrix(~0+group, data=y$samples)
+colnames(design) <- levels(y$samples$group)
+
+y<-calcNormFactors(y)
+y<-estimateDisp(y,design)
+fit <- glmFit(y, design)
+
+my.contrasts <- makeContrasts(ds_hs=ds-hs, ds_log=ds-log,ds_plat= ds-plat, hs_log=hs-log , hs_plat= hs-plat, log_plat=log-plat, levels=design) 
+
+qlf.ds_hs <- glmLRT(fit, contrast=my.contrasts[,"ds_hs"])
+```
+```
+resLRTfiltdshs<-topTags(qlf.ds_hs, n = nrow(y$counts))
+volcanoDatadshs <- cbind(resLRTfiltdshs$table$logFC, -log10(resLRTfiltdshs$table$FDR))
+colnames(volcanoDatadshs) <- c("logFC", "negLogPval")
+DEGs <- resLRTfiltdshs$table$FDR < 0.05 & abs(resLRTfiltdshs$table$logFC) > 1
+point.coldshs <- ifelse(DEGs, "red", "black")
+
+pdf("volcanodshs.pdf")
+plot(volcanoDatadshs, pch = 16, col = point.coldshs, cex = 0.5)
+title(main="Volcano Plot comparing ds and hs treatments")
+dev.off()
+```
+
+|Comparison|Down|NotSig|Up|
+|:--------:|:--:|:----:|:--:|
+|ds-hs     |70  |169   |82  |
+|ds-log    |83  |136   |102 |
+|ds-plat   |90  |155   |76  |
+|hs-log    |65  |178   |78  |
+|hs-plat   |93  |157   |71  |
+|log-plat  |113 |124   |84  |
+
