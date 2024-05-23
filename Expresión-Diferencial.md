@@ -1,4 +1,11 @@
 ```
+module load R/3.6.3
+abundance_estimates_to_matrix.pl --est_method RSEM --gene_trans_map ./trinity_out/Trinity.fasta.gene_trans_map --out_prefix Trinity_trans ./isoforms_results/*isoforms.results
+
+module load rsem
+align_and_estimate_abundance.pl --seqType fq --left unfixrm_Sp_hs.left.cor.fq --right unfixrm_Sp_hs.right.cor.fq --transcripts trinity_out/Trinity.fasta --est_method RSEM --aln_method bowtie --trinity_mode --prep_reference --output_dir ./unfixrm_Sp_hs.RSEM
+```
+```
 library(edgeR)
 library(Glimma)
 library(DESeq2)
@@ -39,6 +46,22 @@ pdf("volcanodshs.pdf")
 plot(volcanoDatadshs, pch = 16, col = point.coldshs, cex = 0.5)
 title(main="Volcano Plot comparing ds and hs treatments")
 dev.off()
+
+points <- 23
+colors <- c("black","blue","red","green")
+pdf("plotMDS_2.pdf")
+plotMDS(y, col=colors[group],pch=15)
+legend("top",legend=levels(group),pch=15,col=colors)
+dev.off()
+
+logcounts <- cpm(y,log=TRUE)
+var_genes <- apply(logcounts, 1, var)
+select_var <- names(sort(var_genes, decreasing=TRUE))[1:100]
+highly_variable_lcpm <- logcounts[select_var,]
+dim(highly_variable_lcpm)
+pdf("heatmap.pdf")
+heatmap.2(highly_variable_lcpm,trace="none", main="Top 500 most variable genes across samples",key=FALSE)
+dev.off()
 ```
 
 |Comparison|Down|NotSig|Up|
@@ -56,3 +79,6 @@ dev.off()
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplothslog.jpg" width=500>
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplothsplat.jpg" width=500>
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotlogplat.jpg" width=500>
+<img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/PCA.jpg" width=500>
+<img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/heatmap.jpg" width=500>
+
