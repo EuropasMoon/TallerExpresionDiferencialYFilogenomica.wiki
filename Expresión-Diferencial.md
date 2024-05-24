@@ -7,6 +7,9 @@ abundance_estimates_to_matrix.pl --est_method RSEM --gene_trans_map ./trinity_ou
 module load rsem
 align_and_estimate_abundance.pl --seqType fq --left unfixrm_Sp_hs.left.cor.fq --right unfixrm_Sp_hs.right.cor.fq --transcripts trinity_out/Trinity.fasta --est_method RSEM --aln_method bowtie --trinity_mode --prep_reference --output_dir ./unfixrm_Sp_hs.RSEM
 ```
+El procedimiento de los datos con el prefijo "unfixrm" fue replicado para todos los tratamientos, teniendo Sp_log, Sp_ds y Sp_plat además de Sp_hs.
+Los archivos RSEM resultantes corresponden a la cuantificación de las posibles isoformas encontradas en cada tratamiento. Dicha cuantificación puede ser unificada en un mismo archivo .tsv.
+
 ## Manejo en R
 ```
 library(edgeR)
@@ -39,6 +42,8 @@ my.contrasts <- makeContrasts(ds_hs=ds-hs, ds_log=ds-log,ds_plat= ds-plat, hs_lo
 
 qlf.ds_hs <- glmLRT(fit, contrast=my.contrasts[,"ds_hs"])
 ```
+El último procedimiento para asignar la variable qlf.ds_hs fue replicado para cada combinación de tratamientos de acuerdo a la variable my.contrasts, dando un total de seis combinaciones.
+
 ### Gráficas 
 ```
 resLRTfiltdshs<-topTags(qlf.ds_hs, n = nrow(y$counts))
@@ -68,6 +73,11 @@ pdf("heatmap.pdf")
 heatmap.2(highly_variable_lcpm,trace="none", main="Top 500 most variable genes across samples",key=FALSE)
 dev.off()
 ```
+
+La creación de cada Volcano Plot fue reutilizada para generar las comparaciones entre todos los tratamientos. Sólo se dejó una muestra dentro de este wiki para no saturar esta sección del procedimiento.
+
+Los títulos y ejes se hacen y mantienen en inglés para facilitar su interpretación y mantener consistencia con la nomenclatura usada por los programas y herramientas empleadas.
+
 # Comparaciones de expresión
 |Comparison|Down|NotSig|Up|
 |:--------:|:--:|:----:|:--:|
@@ -77,6 +87,8 @@ dev.off()
 |hs-log    |65  |178   |78  |
 |hs-plat   |93  |157   |71  |
 |log-plat  |113 |124   |84  |
+
+Esta tabla se obtiene del resumen de cada comparación empleando la siguiente línea de código: ```summary(decideTests(qlf.ds_hs ,p.value=0.05))```
 ## Volcano Plots
 
 Todos los Volcano Plots presentan los mismos elementos: el eje X corresponde a la determinación de si se consideran subexpresados, expresados normalmente o sobreexpresados, en ese orden de izquierda a derecha; el eje Y muestra el logaritmo de los p-values de significancia de expresión de cada uno de los puntos, los cuales corresponden a las isoformas generadas por Trinity; los puntos rojos son aquellos que tienen expresiones significativas, ya sea en términos de up-regulation o down-regulation, mientras que los puntos negros son los no significativos.
