@@ -108,6 +108,11 @@ Esta comparación es de las más interesantes, puesto que más del 35% de las is
 ## PCA
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/PCA.jpg" width=500>
 
+Este PCA indica dos correlaciones importantes entre los tratamientos: log y plat son cercanos en la dimensión indicada por el eje Y, aunque son los más distantes en el eje X. Esta distancia podría explicar por qué al contrastarlos entre sí se dan diferencias tan llamativas en la expresión de las isoformas de los organismos estudiados. También hay una cercanía importante entre plat y ds en el eje X, pero también se distancian en el eje Y, lo cual sería indicativo de las diferencias encontradas entre ambos tratamientos en términos de expresión.
+Más allá de estas correlaciones, también vale la pena mencionar que todos los tratamientos son ampliamente distintos entre sí al tener en cuenta las dos dimensiones que más aportan a la variabilidad de los datos, lo cual explica por qué no existe una comparación en la que la gran mayoría de las isoformas se mantengan entre dos tratamientos.
+
 ## Heatmap
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/heatmap.jpg" width=500>
+
+De este heatmap se pueden ver varios elementos importantes: el tratamiento log fue el que dio paso a la mayor expresión de isoformas, reflejado en la mayor presencia de tonos rojizos en este. Asimismo, los tratamientos log y hs están cercanamente emparentados en términos de expresión, lo cual también podría llegar a ser sustentado por su cercanía en el eje X del PCA previamente ilustrado. Este mismo patrón se ve entre ds y plat, los cuales, como ya se mencionó, son altamente similares en uno de los ejes del PCA. Otro punto a considerar es el de la expresión similar entre genes pertenecientes a una misma familia o cercanamente emparentados, puesto que se ve la formación de "bloques" de expresión en todos los tratamientos. Estos se indican con más detalle en el diagrama de la izquierda, el cual también indica que hay dos grandes grupos, con el de la parte superior teniendo la mayor variabilidad entre tratamientos, mientras que el de la parte inferior tiende a estar más expresado de forma consistente.
 
