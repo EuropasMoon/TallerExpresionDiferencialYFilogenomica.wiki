@@ -82,6 +82,8 @@ dev.off()
 
 Según la gráfica y los resultados mostrados en la tabla, hay 70 isoformas ensambladas por Trinity subexpresadas entre los tratamientos ds y ya, así como 82 sobreexpresados y una mayor proporción de genes que no presentan diferencias significativas. En términos generales, esto indica que entre ambos tratamientos se mantiene poco más del 50% de las isoformas expresadas.
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotdslog.jpg" width=500>
+
+Nuevamente, se presenta un patrón similar en el que se retiene la expresión de cerca del 50% de las isoformas, aunque en esta comparación hay una cantidad mucho mayor de genes sobreexpresados qué subexpresadas, es decir, se expresaron más isoformas en el tratamiento ds que en log.
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotdsplat.jpg" width=500>
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplothslog.jpg" width=500>
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplothsplat.jpg" width=500>
