@@ -1,3 +1,5 @@
+# Procedimiento
+## Preparación de los datos
 ```
 module load R/3.6.3
 abundance_estimates_to_matrix.pl --est_method RSEM --gene_trans_map ./trinity_out/Trinity.fasta.gene_trans_map --out_prefix Trinity_trans ./isoforms_results/*isoforms.results
@@ -5,6 +7,7 @@ abundance_estimates_to_matrix.pl --est_method RSEM --gene_trans_map ./trinity_ou
 module load rsem
 align_and_estimate_abundance.pl --seqType fq --left unfixrm_Sp_hs.left.cor.fq --right unfixrm_Sp_hs.right.cor.fq --transcripts trinity_out/Trinity.fasta --est_method RSEM --aln_method bowtie --trinity_mode --prep_reference --output_dir ./unfixrm_Sp_hs.RSEM
 ```
+## Manejo en R
 ```
 library(edgeR)
 library(Glimma)
@@ -15,6 +18,7 @@ library(RColorBrewer)
 library(dplyr)
 library(viridis)
 ```
+### Procesamiento inicial de las matrices
 ```
 x <- read.table("Trinity_trans.isoform.counts.matrix.tsv", header=T)
 x<-as.matrix(x)
@@ -35,6 +39,7 @@ my.contrasts <- makeContrasts(ds_hs=ds-hs, ds_log=ds-log,ds_plat= ds-plat, hs_lo
 
 qlf.ds_hs <- glmLRT(fit, contrast=my.contrasts[,"ds_hs"])
 ```
+### Gráficas 
 ```
 resLRTfiltdshs<-topTags(qlf.ds_hs, n = nrow(y$counts))
 volcanoDatadshs <- cbind(resLRTfiltdshs$table$logFC, -log10(resLRTfiltdshs$table$FDR))
@@ -63,7 +68,7 @@ pdf("heatmap.pdf")
 heatmap.2(highly_variable_lcpm,trace="none", main="Top 500 most variable genes across samples",key=FALSE)
 dev.off()
 ```
-
+# Comparaciones de expresión
 |Comparison|Down|NotSig|Up|
 |:--------:|:--:|:----:|:--:|
 |ds-hs     |70  |169   |82  |
@@ -72,13 +77,15 @@ dev.off()
 |hs-log    |65  |178   |78  |
 |hs-plat   |93  |157   |71  |
 |log-plat  |113 |124   |84  |
-
+## Volcano Plots
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotdshs.jpg" width=500>
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotdslog.jpg" width=500>
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotdsplat.jpg" width=500>
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplothslog.jpg" width=500>
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplothsplat.jpg" width=500>
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotlogplat.jpg" width=500>
+## PCA
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/PCA.jpg" width=500>
+## Heatmap
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/heatmap.jpg" width=500>
 
