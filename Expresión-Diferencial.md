@@ -88,7 +88,7 @@ Los títulos y ejes se hacen y mantienen en inglés para facilitar su interpreta
 |hs-plat   |93  |157   |71  |
 |log-plat  |113 |124   |84  |
 
-Esta tabla se obtiene del resumen de cada comparación empleando la siguiente línea de código: ```summary(decideTests(qlf.ds_hs ,p.value=0.05))```
+Esta tabla se obtiene del resumen de cada comparación empleando la siguiente línea de código: ```summary(decideTests(qlf.ds_hs ,p.value=0.05))```, nuevamente replicada para cada una de las seis comparaciones, pero ilustrando su uso en la primera de estas.
 ## Volcano Plots
 
 Todos los Volcano Plots presentan los mismos elementos: el eje X corresponde a la determinación de si se consideran subexpresados, expresados normalmente o sobreexpresados, en ese orden de izquierda a derecha; el eje Y muestra el logaritmo de los p-values de significancia de expresión de cada uno de los puntos, los cuales corresponden a las isoformas generadas por Trinity; los puntos rojos son aquellos que tienen expresiones significativas, ya sea en términos de up-regulation o down-regulation, mientras que los puntos negros son los no significativos.
