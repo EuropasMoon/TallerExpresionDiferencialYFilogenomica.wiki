@@ -83,11 +83,11 @@ Todos los Volcano Plots presentan los mismos elementos: el eje X corresponde a l
 
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotdshs.jpg" width=500>
 
-Según la gráfica y los resultados mostrados en la tabla, hay 70 isoformas ensambladas por Trinity subexpresadas entre los tratamientos ds y ya, así como 82 sobreexpresados y una mayor proporción de genes que no presentan diferencias significativas. En términos generales, esto indica que entre ambos tratamientos se mantiene poco más del 50% de las isoformas expresadas. También vale la pena ver los cuatro puntos que se encuentran por encima de un valor de 150 en el logaritmo del p-value, los cuales corresponderían a aquellas isoformas que se ven más significativamente diferenciadas entre ambos tratamientos.
+Según la gráfica y los resultados mostrados en la tabla, hay 70 isoformas ensambladas por Trinity subexpresadas entre los tratamientos ds y ya, así como 82 sobreexpresados y una mayor proporción de genes que no presentan diferencias significativas. En términos generales, esto indica que entre ambos tratamientos se mantiene poco más del 50% (169/321) de las isoformas expresadas. También vale la pena ver los cuatro puntos que se encuentran por encima de un valor de 150 en el logaritmo del p-value, los cuales corresponderían a aquellas isoformas que se ven más significativamente diferenciadas entre ambos tratamientos.
 
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotdslog.jpg" width=500>
 
-Nuevamente, se presenta un patrón similar en el que se retiene la expresión de cerca del 50% de las isoformas, aunque en esta comparación hay una cantidad mucho mayor de genes sobreexpresados qué subexpresadas, es decir, se expresaron más isoformas en el tratamiento ds que en log. Una vez más se presentan algunos puntos de expresión muy elevada, con un solo punto negro que no debería tener esta coloración, lo cual podría ser un error de la matriz o en la hora del cálculo de los p-values.
+Nuevamente, se presenta un patrón similar en el que se retiene la expresión de cerca del 42% (136/321) de las isoformas, aunque en esta comparación hay una cantidad mucho mayor de genes sobreexpresados qué subexpresadas, es decir, se expresaron más isoformas en el tratamiento ds que en log. Una vez más se presentan algunos puntos de expresión muy elevada, con un solo punto negro que no debería tener esta coloración, lo cual podría ser un error de la matriz o en la hora del cálculo de los p-values.
 
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotdsplat.jpg" width=500>
 
@@ -99,9 +99,11 @@ De todas las comparaciones, esta es en la que se encuentra la mayor cantidad de 
 
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplothsplat.jpg" width=500>
 
-
+Esta comparación es similar a las que se daban entre ds y otros tratamientos; entre ambos tratamientos se mantiene cerca del 49% de las isoformas, mientras que el 51% restante se expresa de manera significativamente diferente. Además, hay una clara presencia de múltiples genes que se expresan de manera diferente entre hs y plat, indicando efectos fuertes para la expresión génica por parte de estos tratamientos.
 
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotlogplat.jpg" width=500>
+
+Esta comparación es de las más interesantes, puesto que más del 35% de las isoformas encontradas se subexpresaron en log respecto a plat. Esto indica que este par de tratamientos son de los más diametralmente opuestos en sus efectos. Esto también se ve en la tabla al compartir cerca del 39% de las isoformas, mientras que el patrón que se había visto hasta el momento era el de la conservación del 50% de estas formas protéicas.
 
 ## PCA
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/PCA.jpg" width=500>
