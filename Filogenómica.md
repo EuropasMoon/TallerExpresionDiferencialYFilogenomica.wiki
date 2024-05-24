@@ -31,9 +31,10 @@ java -jar astral.5.7.8.jar -i my_genes_trees.tre -o species_tree_ASTRAL.tre
 # Árboles resultantes
 
 ## Con particiones
-
+<img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/partitioned.treefilecolored.jpg" width=500>
 
 ## Sin particiones
-
+<img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/unpartitioned.treefilecolored.jpg" width=500>
 
 ## Árbol de coalescencia
+<img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/species_tree_ASTRAL.trecolored.jpg" width=500>
