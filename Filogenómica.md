@@ -18,7 +18,7 @@ iqtree -s FcC_supermatrix.fas -m TEST -msub nuclear -bb 1000 -alrt 1000 -nt 1 -b
 module load iqtree
 iqtree -s FcC_supermatrix.fas -spp FcC_supermatrix_partition.txt -m TEST -msub nuclear -merit AICc -bb 1000 -alrt 1000 -nt 1 -bnni -pre partitioned
 ```
-
+### Árbol de coalescencia
 El último árbol se construyó por medio de la herramienta ASTRAL, empleada para la creación de árboles de coalescencia. Estos son el resultado de unificar múltiples árboles de genes en un único árbol de especies. Estos dos pasos se ilustran a continuación:
 
 ```
@@ -32,6 +32,8 @@ java -jar astral.5.7.8.jar -i my_genes_trees.tre -o species_tree_ASTRAL.tre
 
 ## Con particiones
 
+
 ## Sin particiones
+
 
 ## Árbol de coalescencia
