@@ -78,15 +78,29 @@ dev.off()
 |hs-plat   |93  |157   |71  |
 |log-plat  |113 |124   |84  |
 ## Volcano Plots
+
+Todos los Volcano Plots presentan los mismos elementos: el eje X corresponde a la determinación de si se consideran subexpresados, expresados normalmente o sobreexpresados, en ese orden de izquierda a derecha; el eje Y muestra el logaritmo de los p-values de significancia de expresión de cada uno de los puntos, los cuales corresponden a las isoformas generadas por Trinity; los puntos rojos son aquellos que tienen expresiones significativas, ya sea en términos de up-regulation o down-regulation, mientras que los puntos negros son los no significativos.
+
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotdshs.jpg" width=500>
 
-Según la gráfica y los resultados mostrados en la tabla, hay 70 isoformas ensambladas por Trinity subexpresadas entre los tratamientos ds y ya, así como 82 sobreexpresados y una mayor proporción de genes que no presentan diferencias significativas. En términos generales, esto indica que entre ambos tratamientos se mantiene poco más del 50% de las isoformas expresadas.
+Según la gráfica y los resultados mostrados en la tabla, hay 70 isoformas ensambladas por Trinity subexpresadas entre los tratamientos ds y ya, así como 82 sobreexpresados y una mayor proporción de genes que no presentan diferencias significativas. En términos generales, esto indica que entre ambos tratamientos se mantiene poco más del 50% de las isoformas expresadas. También vale la pena ver los cuatro puntos que se encuentran por encima de un valor de 150 en el logaritmo del p-value, los cuales corresponderían a aquellas isoformas que se ven más significativamente diferenciadas entre ambos tratamientos.
+
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotdslog.jpg" width=500>
 
-Nuevamente, se presenta un patrón similar en el que se retiene la expresión de cerca del 50% de las isoformas, aunque en esta comparación hay una cantidad mucho mayor de genes sobreexpresados qué subexpresadas, es decir, se expresaron más isoformas en el tratamiento ds que en log.
+Nuevamente, se presenta un patrón similar en el que se retiene la expresión de cerca del 50% de las isoformas, aunque en esta comparación hay una cantidad mucho mayor de genes sobreexpresados qué subexpresadas, es decir, se expresaron más isoformas en el tratamiento ds que en log. Una vez más se presentan algunos puntos de expresión muy elevada, con un solo punto negro que no debería tener esta coloración, lo cual podría ser un error de la matriz o en la hora del cálculo de los p-values.
+
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotdsplat.jpg" width=500>
+
+Más allá de las proporciones consistentes con las comparaciones anteriores (posiblemente determinadas por el tratamiento ds), en esta gráfica aparecen dos puntos negros con un valor elevado de significancia, indicando posibles fallas en los datos. También se evidencia una tendencia a la subexpresión de isoformas entre ds y plat, con un punto correspondiendo a un valor por debajo de -10, el cual estaría excesivamente expresado en plat a comparación de ds.
+
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplothslog.jpg" width=500>
+
+De todas las comparaciones, esta es en la que se encuentra la mayor cantidad de isoformas consistentes entre ambos tratamientos, cercano a un 55% del total (178/321), así como la gran mayoría de isoformas subexpresadas siendo ligeramente significativas, mientras que las sobreexpresadas son altamente significativas, indicando un efecto muy positivo en la expresión de estas isoformas para el tratamiento hs respecto al log.
+
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplothsplat.jpg" width=500>
+
+
+
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/volcanoplotlogplat.jpg" width=500>
 
 ## PCA
