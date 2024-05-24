@@ -29,12 +29,17 @@ java -jar astral.5.7.8.jar -i my_genes_trees.tre -o species_tree_ASTRAL.tre
 ```
 
 # Árboles resultantes
+## Sin particiones
+<img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/unpartitioned.treefilecolored.jpg" width=1000>
+
+En este árbol se pueden ver seis grupos de vertebrados, en orden descendente están algunos peces actinopterigios, algunos peces sarcopterigios, un único representante de los anfibios, algunos mamíferos, dos reptiles y tres aves. Esta distribución, en términos generales, corresponde con las filogenias y puntos de divergencia comúnmente aceptados para este grupo de cordados. Los peces se consideran un grupo parafilético al no incluir a los tetrápodos que derivan de estos, adicionalmente, en la presente filogenia estos también forman un grupo parafilético para los actinopterigios, puesto que se excluye a los sarcopterigios. Puesto que los anfibios sólo cuentan con un representante, este sería un grupo monofilético. Los mamíferos también cuentan como un grupo monofilético, con los marsupiales, placentarios y monotremas formando cada uno un clado único. Por último, los reptiles son un grupo parafilético al no tener en cuenta a las aves, pero estos dos grupos en conjunto formarían un grupo monofilético bajo la sombrilla de Sauropsida.
 
 ## Con particiones
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/partitioned.treefilecolored.jpg" width=1000>
 
-## Sin particiones
-<img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/unpartitioned.treefilecolored.jpg" width=1000>
+Al indicarle las particiones a la función iqtree, no se ven diferencias muy claras entre ambos árboles, indicando que en este caso y para los datos empleados, se tienen datos de secuencias muy fieles al verlas como un único locus que cambia a una tasa determinada y como múltiples locus. Más allá de esto, en ambos árboles la longitud de las ramas (indicada por los números en cada nodo) corresponde a la cantidad de sustituciones en el genoma para cada rama. Dicho valor no varía mucho entre ambos árboles, recalcando nuevamente el punto previamente enunciado.
 
 ## Árbol de coalescencia
 <img src="https://github.com/EuropasMoon/TallerExpresionDiferencialYFilogenomica/blob/main/species_tree_ASTRAL.trecolored.jpg" width=1000>
+
+Este árbol muestra las mismas relaciones en términos generales para los tetrápodos. La mayor diferencia que se da al hacer múltiples árboles y unirlos es que los peces nuevamente son un grupo parafilético en virtud de no incluir a los tetrápodos. En esta ocasión, los valores de las ramas corresponden al valor de bootstrap resultante de unificar múltiples árboles. Idealmente, este número debería ser superior al 80%, lo cual es cierto para la mayoría de las ramas, con la excepción de todo el clado de los placentarios (*Homo sapiens*) y dos de las ramas de los actinopterigios.
